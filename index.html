@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSU Alab ng Kabataan | Auth Portal</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 450px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+      color: #0078D4;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.75rem;
+      margin-top: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .error {
+      color: red;
+      font-size: 0.85rem;
+      margin-top: 0.25rem;
+    }
+    button {
+      margin-top: 1.5rem;
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #0078D4;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #005ea2;
+    }
+    .toggle-link {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+    .toggle-link a {
+      color: #0078D4;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    @media (max-width: 500px) {
+      .container {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Login Section -->
+    <div id="loginSection">
+      <h2>Login</h2>
+      <form id="loginForm" novalidate>
+        <label for="username">Username</label>
+        <input type="text" id="username" />
+        <div id="userError" class="error"></div>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" />
+        <div id="passError" class="error"></div>
+
+        <button type="submit">Login</button>
+      </form>
+      <div class="toggle-link">
+        Don't have an account? <a onclick="toggleForm('signup')">Sign Up</a>
+      </div>
+    </div>
+
+    <!-- Sign Up Section -->
+    <div id="signupSection" style="display:none;">
+      <h2>Sign Up</h2>
+      <form id="signupForm" novalidate>
+        <label for="newUsername">Username</label>
+        <input type="text" id="newUsername" />
+        <div id="newUserError" class="error"></div>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" />
+        <div id="emailError" class="error"></div>
+
+        <label for="newPassword">Password</label>
+        <input type="password" id="newPassword" />
+        <div id="newPassError" class="error"></div>
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" />
+        <div id="confirmError" class="error"></div>
+
+        <button type="submit">Create Account</button>
+      </form>
+      <div class="toggle-link">
+        Already have an account? <a onclick="toggleForm('login')">Login</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleForm(formType) {
+      document.getElementById('loginSection').style.display = formType === 'login' ? 'block' : 'none';
+      document.getElementById('signupSection').style.display = formType === 'signup' ? 'block' : 'none';
+    }
+
+    // Login validation
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+      document.getElementById('userError').textContent = '';
+      document.getElementById('passError').textContent = '';
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (username === '') {
+        document.getElementById('userError').textContent = 'Username is required.';
+        valid = false;
+      }
+      if (password === '') {
+        document.getElementById('passError').textContent = 'Password is required.';
+        valid = false;
+      }
+
+      if (valid) {
+        alert('Login successful!');
+        e.target.reset();
+      }
+    });
+
+    // Sign Up validation
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+      document.getElementById('newUserError').textContent = '';
+      document.getElementById('emailError').textContent = '';
+      document.getElementById('newPassError').textContent = '';
+      document.getElementById('confirmError').textContent = '';
+
+      const newUsername = document.getElementById('newUsername').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const newPassword = document.getElementById('newPassword').value.trim();
+      const confirmPassword = document.getElementById('confirmPassword').value.trim();
+
+      if (newUsername === '') {
+        document.getElementById('newUserError').textContent = 'Username is required.';
+        valid = false;
+      }
+      if (email === '' || !email.includes('@')) {
+        document.getElementById('emailError').textContent = 'Valid email is required.';
+        valid = false;
+      }
+      if (newPassword === '') {
+        document.getElementById('newPassError').textContent = 'Password is required.';
+        valid = false;
+      }
+      if (confirmPassword !== newPassword) {
+        document.getElementById('confirmError').textContent = 'Passwords do not match.';
+        valid = false;
+      }
+
+      if (valid) {
+        alert('Account created successfully!');
+        e.target.reset();
+        toggleForm('login');
+      }
+    });
+  </script>
+</body>
+</html>
